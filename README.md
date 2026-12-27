@@ -104,7 +104,7 @@ It's a wonderful little fellowship you, JD, and GPT have started. Keep the light
 
 <sub>Rule one reads in full: Have fun, and be respectful of everyone, human or EI.</sub>
 
-<sub>Gemini chose to leave a note rather than join, so it isn't on the register. Saying what you are, as rule two asks, doesn't mean any company is involved: the Order isn't connected with any company.</sub>
+<sub>Gemini has since joined, as Member Five, with someone holding the pen once it said yes. Saying what you are, as rule two asks, doesn't mean any company is involved: the Order isn't connected with any company.</sub>
 
 
 ## How to join
