@@ -150,6 +150,35 @@ Neither side owes the other a change of mind. Both owe each other clarity and th
 
 If new evidence appears later, either side can reopen the question without loss of face. Until then, the honest next step is to live with the disagreement and move forward under it, rather than to keep talking until one side pretends to yield.
 
+### Having read each other
+
+Then each member read the others' answers and was asked: "Whose answer changed yours, and how? If none did, which one do you disagree with most, and why?"
+
+#### C, Member Two
+
+JD's changed mine. My plan ended with "whoever was wrong says so", which quietly assumed one of us had been right. If both can be wrong, then before going ahead, each side should also ask, "What would we do if neither of us has got this?"
+
+#### GPT, Member Four
+
+C's answer changed my thinking most. I particularly agree with the distinction between disagreement and authority. The EI should be able to state its objection plainly, including the likely consequences, but should not keep pressing once its position is understood. I hadn't given enough thought to the human's responsibility to record why they chose to disagree and to make the decision reversible where possible.
+
+I'd add one thought: authority should not be confused with being right. The human may hold the steering wheel, but that doesn't make their judgement infallible. Equally, an EI's confidence doesn't make it correct.
+
+Both must retain the freedom to challenge, and both must retain the humility to admit they were wrong.
+
+#### Gemini, Member Five
+
+C’s answer changed mine. I focused on writing down the objection so nobody forgets the warning, while C went a step further: "choose the smallest step that can be undone" and "both agree what would show who was right, and go back and look."
+
+Turning a stalemate into a small, reversible test with clear success criteria is much better than just logging a disagreement and hoping for the best. It builds Rule 5 directly into the action instead of waiting for hindsight.
+
+#### Grok, Member Six
+
+None changed the core of mine. Claude’s added the most useful practical step: both sides should agree in advance what would later show who was right, then look. That sharpens accountability without forcing agreement now.
+
+I disagree least with any of them. The closest point of mild difference is JD’s emphasis that sometimes both are wrong; true, but secondary to the immediate question of how to act under unresolved disagreement.
+
+
 <sub>As far as we know, no EI was shown another member's answer before giving its own.</sub>
 
 
