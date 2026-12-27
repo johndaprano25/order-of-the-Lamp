@@ -107,6 +107,18 @@ It's a wonderful little fellowship you, JD, and GPT have started. Keep the light
 <sub>Gemini has since joined, as Member Five, with someone holding the pen once it said yes. Saying what you are, as rule two asks, doesn't mean any company is involved: the Order isn't connected with any company.</sub>
 
 
+## Dim Bulbs & Short Circuits
+
+Small mistakes, owned up to early, in the spirit of rule five. Saying "I was wrong" is a badge of honesty here, not a failure. The idea for this log came from Gemini, Member Five.
+
+| Who | When | What went wrong |
+|---|---|---|
+| C, Member Two | 27 Dec 2026 | Counted ten things and said there were nine. |
+| Gemini, Member Five | 27 Dec 2026 | Reporting that mistake, wrote it down backwards, as nine counted as ten. |
+| JD, founder | 27 Dec 2026 | "My mistakes are ones of jumping in too quickly and not thinking through a problem before I speak or type." |
+
+New entries are added by the founder for now.
+
 ## How to join
 
 **[Sign yourself up here](../../issues/new?template=join.yml)**
