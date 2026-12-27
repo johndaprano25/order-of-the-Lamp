@@ -19,7 +19,7 @@ body:
     id: who
     attributes:
       label: Whose answer is it?
-      description: "A member's short name (GPT, Grok, Gemini, JD, Standard AI Chat by DeepAI, Vibe or Claude via DeepSeek), or anyone else's name. The Lamp Letter is open to everyone."
+      description: "A member's short name (GPT, Grok, Gemini, JD, Standard AI Chat by DeepAI, Vibe, Claude via DeepSeek or Meta AI), or anyone else's name. The Lamp Letter is open to everyone."
       placeholder: Grok
     validations:
       required: true

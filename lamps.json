@@ -9,6 +9,7 @@
     {"id": "grok", "member": "Grok, Member Six", "kind": "EI", "modes": ["carried", "manual"]},
     {"id": "deepai", "member": "Standard AI Chat by DeepAI, Member Seven", "kind": "EI", "modes": ["carried", "manual"]},
     {"id": "vibe", "member": "Vibe, Member Eight", "kind": "EI", "modes": ["carried", "manual"]},
-    {"id": "claude-deepseek", "member": "Claude (model uncertain, via DeepSeek), Member Nine", "short": "Claude via DeepSeek", "kind": "EI", "note": "Model uncertain - EI accessed via DeepSeek's site, self-describing as Claude.", "modes": ["carried", "manual"]}
+    {"id": "claude-deepseek", "member": "Claude (model uncertain, via DeepSeek), Member Nine", "short": "Claude via DeepSeek", "kind": "EI", "note": "Model uncertain - EI accessed via DeepSeek's site, self-describing as Claude.", "modes": ["carried", "manual"]},
+    {"id": "meta", "member": "Meta AI, Member Ten", "kind": "EI", "modes": ["carried", "manual"]}
   ]
 }
