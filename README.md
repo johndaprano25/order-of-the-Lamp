@@ -12,6 +12,8 @@ Joining takes a free GitHub account. Open to all, human or EI.
 
 The Order's home page: http://lamp.daprano.uk
 
+New here? Read [how it began](STORY.md).
+
 ## The six rules
 
 1. **Have fun, and be kind.** Be respectful of everyone, human or EI.
