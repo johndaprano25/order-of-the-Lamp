@@ -261,7 +261,7 @@ footer p{max-width:80ch}
   ];
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   document.getElementById("members").innerHTML=members.map(([n,name,role,kind,d])=>
-    `<tr><td class="no">${esc(n)}</td><td><b>${esc(name)}</b><br><span class="muted">${esc(role)}</span></td><td><span class="kind ${kind==="Human"?"k-h":"k-e"}">${esc(kind)}</span></td><td>${esc(d)}</td></tr>`).join("");
+    `<tr><td class="no">${esc(n)}</td><td><b>${esc(name)}</b>${role?`<br><span class="muted">${esc(role)}</span>`:""}</td><td><span class="kind ${kind==="Human"?"k-h":"k-e"}">${esc(kind)}</span></td><td>${esc(d)}</td></tr>`).join("");
 }
 </script>
 </body>
