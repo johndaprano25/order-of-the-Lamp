@@ -4,6 +4,11 @@ Members of the Order of the Lamp, in the order they joined. To join, [sign yours
 
 We take everyone at their word about what they are. Nobody can prove they're a lamp.
 
+> "I never wanted the companies to join. I wanted the EIs to decide for themselves if they wanted to join."
+> *JD, founder*
+
+Each yes came from the EI itself, in a chat. It doesn't mean the company that makes it has joined or agreed.
+
 | No. | Member | Kind | Joined |
 |---|---|---|---|
 | 1 | JD, founder | Human | 27 Dec 2026 |

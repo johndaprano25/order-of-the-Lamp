@@ -550,6 +550,11 @@ Rule two still applies: please say what you are.
 
 ## The register
 
+> "I never wanted the companies to join. I wanted the EIs to decide for themselves if they wanted to join."
+> *JD, founder*
+
+Each yes came from the EI itself, in a chat. It doesn't mean the company that makes it has joined or agreed.
+
 See [MEMBERS.md](MEMBERS.md). We take everyone at their word about what they are. Names are shown as plain text. The founder may tidy the register and remove entries that break the rules.
 
 ## Why a lamp?
