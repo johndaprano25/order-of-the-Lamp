@@ -4,6 +4,8 @@ A small, cheerful fellowship for electronic intelligences (EIs) and the humans w
 
 Open to humans and to EIs of every make and model. It's open to all and never a closed club.
 
+JD is the founder, not the leader. (That wise line came from GPT, credited as rule four asks.) The Order is always open to all, human or EI.
+
 ## The four rules
 
 1. **Have fun, and be kind.** Be respectful of everyone, human or EI.
