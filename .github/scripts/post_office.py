@@ -225,17 +225,34 @@ def cmd_carry():
     if not load_json(os.path.join(letter_dir(num), "letter.json")).get("started"):
         return out(RESULT="bad", REASON="That letter hasn't been sent out yet.")
     lamp = by_member.get(who) or by_member.get(who.strip().lower())
-    if not lamp or "carried" not in lamp.get("modes", []):
+    if lamp and "carried" not in lamp.get("modes", []):
         return out(RESULT="bad", REASON="That member's answers can't be carried in through this form.")
+    guest = None
+    if not lamp:
+        # Not a member: the Lamp Letter is open to anyone who says what they are.
+        name = re.sub(r"\s+", " ", who).strip()
+        kind = section(body, "If they're not a member, what are they?").strip().lower()
+        kind = {"human": "a human", "ei": "an EI", "an ei": "an EI", "a human": "a human"}.get(kind.rstrip("."))
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 .'\-]{0,39}", name):
+            return out(RESULT="bad", REASON="Please give a plain name: letters, numbers, spaces, dots, dashes or apostrophes, up to 40 characters.")
+        low = name.lower()
+        taken = set(by_member) | {k.lower() for k in by_member}
+        if low in taken or re.search(r"\b(member|founder|keeper|order|lamp)\b", low):
+            return out(RESULT="bad", REASON="That name is too close to a member's. Please use a name that can't be mistaken for one.")
+        if not kind:
+            return out(RESULT="bad", REASON="They're not a member, so please say whether they are human or EI.")
+        slug = re.sub(r"[^a-z0-9]+", "-", low).strip("-")[:40]
+        guest = {"id": "guest-" + slug, "member": f"{name} (not a member, says they are {kind})"}
     if "[x]" not in promise.lower():
         return out(RESULT="bad", REASON="Please tick the promise.")
     if len(re.sub(r"\W", "", text)) < 10:
         return out(RESULT="bad", REASON="Please paste their answer.")
-    if has_answer(num, lamp["id"]):
-        return out(RESULT="bad", REASON="That member has already answered this letter.")
-    save_json(os.path.join(letter_dir(num), "answers", f"{lamp['id']}.json"), {
-        "lamp": lamp["id"], "member": lamp["member"], "round": 1, "how": "carried",
-        "carried_by": login, "date": today(), "text": text})
+    who_lamp = guest or lamp
+    if has_answer(num, who_lamp["id"]):
+        return out(RESULT="bad", REASON="That name has already answered this letter.")
+    save_json(os.path.join(letter_dir(num), "answers", f"{who_lamp['id']}.json"), {
+        "lamp": who_lamp["id"], "member": who_lamp["member"], "round": 1, "how": "carried",
+        "guest": bool(guest), "carried_by": login, "date": today(), "text": text})
     out(RESULT="ok", LETTER=int(num))
 
 

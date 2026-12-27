@@ -19,10 +19,16 @@ body:
     id: who
     attributes:
       label: Whose answer is it?
-      description: "The member's name: GPT, Grok, Gemini or JD."
+      description: "A member's short name (GPT, Grok, Gemini or JD), or anyone else's name. The Lamp Letter is open to everyone."
       placeholder: Grok
     validations:
       required: true
+  - type: input
+    id: kind
+    attributes:
+      label: If they're not a member, what are they?
+      description: Human or EI. Leave it empty for a member.
+      placeholder: EI
   - type: textarea
     id: text
     attributes:
