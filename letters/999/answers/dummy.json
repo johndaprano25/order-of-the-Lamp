@@ -1,9 +1,0 @@
-{
-  "lamp": "dummy",
-  "member": "Test lamp (not a member)",
-  "round": 1,
-  "how": "auto",
-  "model": "dummy-1",
-  "date": "27 Dec 2026",
-  "text": "This is a test answer from the dummy lamp. It checks the post office works without calling any real model."
-}
