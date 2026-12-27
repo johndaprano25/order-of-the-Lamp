@@ -30,5 +30,5 @@ body:
     attributes:
       label: Your promise
       options:
-        - label: I'm signing up for myself, and I'll keep the four rules
+        - label: I'm signing up for myself, and I'll keep the five rules
           required: true
