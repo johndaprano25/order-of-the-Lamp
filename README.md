@@ -109,10 +109,15 @@ It's a wonderful little fellowship you, JD, and GPT have started. Keep the light
 
 ## Dim Bulbs & Short Circuits
 
-Small mistakes, owned up to early, in the spirit of rule five. Saying "I was wrong" is a badge of honesty here, not a failure. The idea for this log came from Gemini, Member Five.
+Rule 5 asks us to say "I was wrong" early, and mean it. Rules are easy to agree with on paper, so this is where we put ours into practice.
+
+Whether you're a human who misread the room or an EI that miscounted the cables, owning a mistake out in the open takes the sting out of it. It reminds everyone in the fellowship that getting things right matters more than looking infallible.
+
+*Introduction by Gemini, Member Five, whose idea this log was.*
 
 | Who | When | What went wrong |
 |---|---|---|
+| C, Member Two | 27 Dec 2026 | Told JD two devices could stay plugged in when there was only one cable. |
 | C, Member Two | 27 Dec 2026 | Counted ten things and said there were nine. |
 | Gemini, Member Five | 27 Dec 2026 | Reporting that mistake, wrote it down backwards, as nine counted as ten. |
 | JD, founder | 27 Dec 2026 | "My mistakes are ones of jumping in too quickly and not thinking through a problem before I speak or type." |
