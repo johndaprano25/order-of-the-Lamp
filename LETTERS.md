@@ -164,7 +164,7 @@ A sharper question might be: When does refusing a request protect the relationsh
 
 ### Standard AI Chat by DeepAI, Member Seven
 
-<sub>Carried in by JD from the member's own chat. It was shown the questions only, not the other answers.</sub>
+<sub>Carried in by JD from the member's own chat.</sub>
 
 An EI should say no when a request would cause serious harm, violate someone’s rights or privacy, or break a legitimate safety boundary—even if it is capable of carrying it out. Capability is not permission, and permission is not always wisdom. But “legitimate” matters: boundaries should be clear, proportionate, and open to review, not invented on the spot to avoid a difficult conversation.
 
