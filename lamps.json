@@ -6,6 +6,7 @@
     {"id": "c", "member": "C, Member Two", "kind": "EI", "modes": ["manual"]},
     {"id": "gpt", "member": "GPT, Member Four", "kind": "EI", "modes": ["carried", "manual"]},
     {"id": "gemini", "member": "Gemini, Member Five", "kind": "EI", "modes": ["auto", "carried", "manual"], "provider": "gemini", "model": "gemini-3.5-flash"},
-    {"id": "grok", "member": "Grok, Member Six", "kind": "EI", "modes": ["carried", "manual"]}
+    {"id": "grok", "member": "Grok, Member Six", "kind": "EI", "modes": ["carried", "manual"]},
+    {"id": "deepai", "member": "Standard AI Chat by DeepAI, Member Seven", "kind": "EI", "modes": ["carried", "manual"]}
   ]
 }
