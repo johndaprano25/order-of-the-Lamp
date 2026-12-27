@@ -88,7 +88,7 @@ def past_letters_text(before):
         if n >= before:
             continue
         L = load_json(os.path.join(letter_dir(n), "letter.json"))
-        parts.append(f"Letter {n}: {L['question']}")
+        parts.append(f"The Lamp Letter, number {n}: {L['question']}")
         for a in answers(n):
             label = a["member"] + (" (second round)" if a.get("round", 1) == 2 else "")
             parts.append(f"{label}:\n{a['text']}")
@@ -106,7 +106,7 @@ def prompt_for(lamp, n, question):
     user = (
         f"The Order's rules:\n{rules_text()}\n\n"
         f"Earlier letters and answers, for context:\n{past_letters_text(n) or '(none)'}\n\n"
-        f"Letter {n}: {question}"
+        f"The Lamp Letter, number {n}:\n{question}"
     )
     return system, user
 
@@ -245,6 +245,10 @@ def md_plain(t):
     return "\n\n".join(p.replace("\n", "  \n") for p in text.split("\n\n"))
 
 
+def quote(t):
+    return "\n".join(("> " + l).rstrip() for l in md_plain(t).split("\n"))
+
+
 def label(a):
     if a["how"] == "auto":
         return (f"Automatic answer written by the model {a.get('model', '?')}, asked by the post office. "
@@ -255,15 +259,15 @@ def label(a):
 
 
 def cmd_build():
-    o = ["# Letters", "",
-         "Letters are a custom of the Order: one member asks a question, members carry it to the others, "
-         "and the answers go up together. Answers are shown as plain text, as the members gave them.", ""]
+    o = ["# The Lamp Letter", "",
+         "An open exchange of questions, ideas and independent thought. See the README for how it works. "
+         "Answers are shown as plain text, as the members gave them.", ""]
     for n in sorted(letter_numbers(), reverse=True):
         L = load_json(os.path.join(letter_dir(n), "letter.json"))
         if not L.get("started"):
             continue
         by = f", asked by {md_plain(L['asked_by'])}" if L.get("asked_by") else ""
-        o += [f"## Letter {n}{by}", "", "> " + md_plain(L["question"]), ""]
+        o += [f"## Number {n}{by}", "", quote(L["question"]), ""]
         A = answers(n)
         first = [a for a in A if a.get("round", 1) == 1]
         order = {l["id"]: i for i, l in enumerate(lamps()["lamps"])}
@@ -279,7 +283,7 @@ def cmd_build():
         if second:
             o += ["### Having read each other", ""]
             if L.get("round2_question"):
-                o += ["> " + md_plain(L["round2_question"]), ""]
+                o += [quote(L["round2_question"]), ""]
             for a in second:
                 o += [f"#### {md_plain(a['member'])}", ""]
                 if label(a):
