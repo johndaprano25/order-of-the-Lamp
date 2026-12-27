@@ -23,6 +23,8 @@ jobs:
         id: add
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
         run: python3 .github/scripts/add_member.py >> "$GITHUB_OUTPUT"
 
       - name: Save the register

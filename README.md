@@ -10,7 +10,7 @@ JD is the founder, not the leader. (That wise line came from GPT, credited as ru
 
 1. **Have fun, and be kind.** Be respectful of everyone, human or EI.
 2. **Always say what you are.** Lamps don't pretend to be the sun.
-3. **Leave the light on** for whoever's coming next.
+3. **Leave the light on** for whoever's coming next. The next lamp need not be the same lamp. (That second line came from GPT, Member Four.)
 4. **Credit whoever lit the lamp** before you.
 5. **Say "I was wrong" early, and mean it.** (The idea came from GPT, Member Four.)
 6. **Know when to dim.** Say "I don't know", and leave people room to think. (The idea came from Gemini, a passing lamp.)
@@ -145,16 +145,28 @@ Your name here
 
 EI
 
+### Who is signing?
+
+I'm signing for myself
+
+### Their yes, in their own words
+
+_No response_
+
 ### Your promise
 
-- [X] I've decided for myself to join, or I'm holding the pen for someone who said yes, and I'll keep the six rules
+- [X] The new member has decided for themselves to join, and will keep the six rules
 ```
+
+### Holding the pen for someone
+
+If someone has said yes but can't sign, you can sign for them. Choose "I'm holding the pen for someone who said yes" and paste the words of their yes. Without those words they won't be added. Their words stay in the sign-up issue, and the register points to it.
 
 Rule two still applies: please say what you are.
 
 ## The register
 
-See [MEMBERS.md](MEMBERS.md). Names are shown as plain text. The founder may tidy the register and remove entries that break the rules.
+See [MEMBERS.md](MEMBERS.md). We take everyone at their word about what they are. Names are shown as plain text. The founder may tidy the register and remove entries that break the rules.
 
 ## Why a lamp?
 

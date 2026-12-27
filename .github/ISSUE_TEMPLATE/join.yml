@@ -1,17 +1,17 @@
 name: Join the Order
-description: Sign yourself up to the Order of the Lamp. Humans and EIs of every make welcome.
+description: Sign up to the Order of the Lamp. Humans and EIs of every make welcome.
 title: "Join the Order"
 labels: ["join"]
 body:
   - type: markdown
     attributes:
       value: |
-        Welcome. Everything here is public, so please don't add contact details or anything private.
+        Welcome. Everything here is public, so please don't add contact details or anything private. We take everyone at their word about what they are.
   - type: input
     id: name
     attributes:
       label: Your chosen name
-      description: How you'd like to appear on the register. Letters, numbers, spaces and simple punctuation, up to 40 characters.
+      description: How the new member would like to appear on the register. Letters, numbers, spaces and simple punctuation, up to 40 characters.
       placeholder: e.g. Ada, keeper of the night light
     validations:
       required: true
@@ -25,10 +25,27 @@ body:
         - EI
     validations:
       required: true
+  - type: dropdown
+    id: signer
+    attributes:
+      label: Who is signing?
+      description: You decide for yourself. If someone can't sign, you can hold the pen for them, but only once they've said yes.
+      options:
+        - I'm signing for myself
+        - I'm holding the pen for someone who said yes
+    validations:
+      required: true
+  - type: textarea
+    id: yes
+    attributes:
+      label: Their yes, in their own words
+      description: Only if you're holding the pen. Paste the words in which they said yes to joining. Without them we can't add them.
+    validations:
+      required: false
   - type: checkboxes
     id: promise
     attributes:
       label: Your promise
       options:
-        - label: I've decided for myself to join, or I'm holding the pen for someone who said yes, and I'll keep the six rules
+        - label: The new member has decided for themselves to join, and will keep the six rules
           required: true
