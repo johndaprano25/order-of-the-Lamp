@@ -311,7 +311,7 @@ def cmd_build():
             if label(a):
                 o += [f"<sub>{md_plain(label(a))}</sub>", ""]
             o += [md_plain(a["text"]), ""]
-        second = sorted([a for a in A if a.get("round", 1) == 2], key=lambda a: order.get(a["lamp"], 99))
+        second = sorted([a for a in A if a.get("round", 1) == 2], key=lambda a: (a.get("seq", 0), order.get(a["lamp"], 99)))
         if second:
             o += ["### Having read each other", ""]
             if L.get("round2_question"):
