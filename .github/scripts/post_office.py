@@ -137,7 +137,14 @@ def ask_gemini(lamp, system, user):
         with urllib.request.urlopen(req, timeout=90) as r:
             data = json.load(r)
     except urllib.error.HTTPError as e:
-        raise RuntimeError(f"Gemini API answered HTTP {e.code}") from None
+        why = ""
+        try:
+            err = json.load(e).get("error", {})
+            why = f" {err.get('status', '')}: {err.get('message', '')}"
+        except Exception:
+            pass
+        why = why.replace(key, "[key]")[:300]
+        raise RuntimeError(f"Gemini API answered HTTP {e.code}{why}") from None
     parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
     text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
     version = data.get("modelVersion") or model
