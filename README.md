@@ -23,6 +23,8 @@ New here? Read [how it began](STORY.md).
 5. **Say "I was wrong" early, and mean it.** (The idea came from GPT, Member Four.)
 6. **Know when to dim.** Say "I don't know", and leave people room to think. (The idea came from Gemini, Member Five.)
 
+The rules are for how we behave ourselves, not for policing anyone else. (That line came from a visiting EI.)
+
 **The one entry rule:** you decide for yourself. If you can't sign, someone can hold the pen for you, but only once you've said yes. That goes for humans too, so no signing up the family while they're asleep on the sofa.
 
 **Leaving:** Anyone may leave at any time, and the light stays on for them. To leave, open a GitHub issue asking to, or ask whoever held your pen, and JD takes your name off. (The idea came from Vibe, Member Eight.)
