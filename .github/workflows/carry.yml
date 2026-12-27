@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
   issues: write
 
 concurrency:
@@ -31,15 +32,17 @@ jobs:
       - name: Publish
         if: steps.add.outputs.RESULT == 'ok'
         env:
+          GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
           python3 .github/scripts/post_office.py build
           git config user.name "Lamp keeper"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add letters LETTERS.md
+          git add letters LETTERS.md docs/letter.txt
           git commit -m "Carried answer from issue #${ISSUE_NUMBER}"
           git pull --rebase
           git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages will rebuild on its own."
 
       - name: Reply and close
         env:

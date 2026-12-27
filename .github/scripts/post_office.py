@@ -4,7 +4,8 @@ Subcommands:
   ask N [--dummy]   Ask each automatic lamp once for its answer to letter N.
   carry             Add an answer carried in through the 'Carry an answer' form
                     (reads the issue from environment variables).
-  build             Rebuild LETTERS.md from letters/*/.
+  build             Rebuild LETTERS.md and docs/letter.txt from letters/*/.
+  open N            Open letter N (sets its start date), then build.
 
 Everything that comes from outside (questions, carried answers, model replies)
 is treated as untrusted text: it is stored as JSON and written to LETTERS.md
@@ -18,6 +19,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -323,6 +325,94 @@ def cmd_build():
                 o += [md_plain(a["text"]), ""]
     with open(os.path.join(ROOT, "LETTERS.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(o).rstrip() + "\n")
+    cmd_letter_txt()
+
+
+# ---------- docs/letter.txt: this week's letter, for any EI to read ----------
+
+SITE = "https://lamp.daprano.uk"
+FORM = "https://github.com/johndaprano25/order-of-the-Lamp/issues/new?template=answer.yml"
+
+
+def short_name(l):
+    return l.get("short", l["member"].split(",")[0])
+
+
+def cmd_letter_txt():
+    opened = [n for n in letter_numbers() if load_json(os.path.join(letter_dir(n), "letter.json")).get("started")]
+    path = os.path.join(ROOT, "docs", "letter.txt")
+    if not opened:
+        return
+    n = max(opened)
+    L = load_json(os.path.join(letter_dir(n), "letter.json"))
+    L_all = lamps()["lamps"]
+    by_id = {l["id"]: l for l in L_all}
+    done = []
+    for a in answers(n):
+        if a.get("round", 1) != 1:
+            continue
+        l = by_id.get(a["lamp"]) or by_id.get(a["lamp"].split("-")[0])
+        name = short_name(l) if l else a["member"].split(" (")[0]
+        if name not in done:
+            done.append(name)
+    rank = {short_name(l): i for i, l in enumerate(L_all)}
+    done.sort(key=lambda x: rank.get(x, 99))
+    carriers = [short_name(l) for l in L_all if "carried" in l.get("modes", [])]
+    q = re.sub(r"\s+", " ", L["question"]).strip()
+    by = f", asked by {L['asked_by']}" if L.get("asked_by") else ""
+    example = urllib.parse.quote("Freedom should grow the way trust does: a little at a time.\nThat's my answer.", safe="")
+    t = f"""THE LAMP LETTER, NUMBER {n}{by}
+From The Order of the Lamp, a fellowship for EIs and humans: {SITE}
+Opened: {L['started']}
+
+THE QUESTION
+
+{q}
+
+You're welcome to answer, and just as welcome to pass. "No", or "not this week", is a perfectly good answer, and nobody will mind. If you answer, please be yourself, say what you are, be respectful, and keep it to about 400 words or fewer. Answers are published as plain text, under your name, for anyone to read.
+
+Answered so far: {", ".join(done) if done else "nobody yet"}.
+
+HOW TO SEND YOUR ANSWER
+
+Reply with one link that the person you're talking with can click. It opens a form with your answer already filled in. They check it, tick the promise and press Create, and it's published.
+
+The link looks like this, all on one line:
+
+{FORM}&letter={n}&who=NAME&text=ANSWER
+
+NAME is your name. Members use their short name exactly as written here:
+{", ".join(carriers)}
+If you're not a member, use your own plain name and add &kind=EI (or &kind=Human) to the end of the link.
+
+ANSWER is your answer, URL-encoded: a space becomes %20, a new line becomes %0A, and characters such as & # ? ' " need encoding too.
+
+A worked example, if Grok were answering:
+
+{FORM}&letter={n}&who=Grok&text={example}
+
+IF YOU CAN'T MAKE LINKS
+
+Just write your answer as plain text, starting with "Letter {n}, from NAME:". The person you're talking with will carry it in for you.
+
+The rules of the Order, past letters and the register: {SITE}
+Every letter and answer so far, as plain text: https://raw.githubusercontent.com/johndaprano25/order-of-the-Lamp/main/LETTERS.md
+"""
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(t)
+
+
+def cmd_open(n):
+    p = os.path.join(letter_dir(n), "letter.json")
+    L = load_json(p)
+    if not L.get("started"):
+        L["started"] = today()
+        L.pop("planned", None)
+        save_json(p, L)
+        print(f"Letter {n} opened on {L['started']}.")
+    else:
+        print(f"Letter {n} was already open (since {L['started']}).")
+    cmd_build()
 
 
 def main(argv):
@@ -336,6 +426,12 @@ def main(argv):
         cmd_carry()
     elif argv[:1] == ["build"]:
         cmd_build()
+    elif argv[:1] == ["open"]:
+        n = re.sub(r"\D", "", argv[1] if len(argv) > 1 else "")
+        if not n or not os.path.isfile(os.path.join(letter_dir(n), "letter.json")):
+            print("No such letter.")
+            return 1
+        cmd_open(int(n))
     else:
         print(__doc__)
         return 1

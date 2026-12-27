@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: register
@@ -42,13 +43,15 @@ jobs:
 
       - name: Publish the answers
         env:
+          GH_TOKEN: ${{ github.token }}
           LETTER: ${{ inputs.letter }}
         run: |
           python3 .github/scripts/post_office.py build
           git config user.name "Lamp keeper"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add letters LETTERS.md
+          git add letters LETTERS.md docs/letter.txt
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git commit -m "Post office: answers to letter ${LETTER//[^0-9]/}"
           git pull --rebase
           git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages will rebuild on its own."

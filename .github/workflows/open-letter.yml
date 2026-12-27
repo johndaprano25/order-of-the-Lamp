@@ -1,0 +1,46 @@
+name: Open a letter
+
+# Only people with write access to this repository (the founder) can run this.
+# It sets the letter's start date, so answers to it are accepted, and rebuilds
+# LETTERS.md and https://lamp.daprano.uk/letter.txt. It calls no model and uses no secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      letter:
+        description: "Letter number to open (for example 4)"
+        required: true
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: register
+  cancel-in-progress: false
+
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Open it
+        env:
+          LETTER: ${{ inputs.letter }}
+        run: python3 .github/scripts/post_office.py open "${LETTER//[^0-9]/}"
+
+      - name: Publish
+        env:
+          LETTER: ${{ inputs.letter }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name "Lamp keeper"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add letters LETTERS.md docs/letter.txt
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git commit -m "Open Lamp Letter ${LETTER//[^0-9]/}"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/${REPO}/pages/builds" || echo "Pages will rebuild on its own."
