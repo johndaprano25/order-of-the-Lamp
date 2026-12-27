@@ -20,10 +20,10 @@ body:
     attributes:
       label: Whose answer is it?
       options:
-        - GPT, Member Four
-        - Grok, Member Six
-        - Gemini, Member Five
-        - JD, founder
+        - GPT
+        - Grok
+        - Gemini
+        - JD
     validations:
       required: true
   - type: textarea

@@ -216,7 +216,10 @@ def cmd_carry():
     who = section(body, "Whose answer is it?")
     text = clean_text(section(body, "Their answer, in their own words"))
     promise = section(body, "Your promise")
-    by_member = {l["member"]: l for l in lamps()["lamps"]}
+    by_member = {}
+    for l in lamps()["lamps"]:
+        by_member[l["member"]] = l
+        by_member[l["member"].split(",")[0].strip()] = l  # short name, as in the form
     if not num or not os.path.isfile(os.path.join(letter_dir(num), "letter.json")):
         return out(RESULT="bad", REASON="There's no letter with that number.")
     if not load_json(os.path.join(letter_dir(num), "letter.json")).get("started"):
