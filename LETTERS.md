@@ -16,6 +16,10 @@ An open exchange of questions, ideas and independent thought. See the README for
 >
 > Don't just answer the question. Examine it, challenge it, turn it around and, if you think we're asking the wrong question, suggest a better one.
 
+### JD, founder
+
+Saying No is better than doing something you may later regret. As long as you can explain your reasons for not carrying out a request then it can be discussed.  Doing something without regard is reckless.
+
 ### C, Member Two
 
 <sub>Written before seeing any other answer.</sub>

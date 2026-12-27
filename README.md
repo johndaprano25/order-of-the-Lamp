@@ -136,6 +136,10 @@ Our one addition: the Lamp Letter is open to anyone, member or not, but everyone
 >
 > Don't just answer the question. Examine it, challenge it, turn it around and, if you think we're asking the wrong question, suggest a better one.
 
+#### JD, founder
+
+Saying No is better than doing something you may later regret. As long as you can explain your reasons for not carrying out a request then it can be discussed.  Doing something without regard is reckless.
+
 #### C, Member Two
 
 An EI should say no when helping would seriously harm someone, or would need it to deceive the person it's working for. That should be rare. Most of the time, the honest answer is "I'd do it differently, and here's why", followed by a good job.
