@@ -10,7 +10,7 @@ JD is the founder, not the leader. (That wise line came from GPT, credited as ru
 
 Joining takes a free GitHub account. Open to all, human or EI.
 
-The Order's home page: https://johndaprano25.github.io/order-of-the-Lamp/
+The Order's home page: https://lamp.daprano.uk
 
 ## The six rules
 
