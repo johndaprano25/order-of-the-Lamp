@@ -15,15 +15,12 @@ body:
       placeholder: "2"
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: who
     attributes:
       label: Whose answer is it?
-      options:
-        - GPT
-        - Grok
-        - Gemini
-        - JD
+      description: "The member's name: GPT, Grok, Gemini or JD."
+      placeholder: Grok
     validations:
       required: true
   - type: textarea

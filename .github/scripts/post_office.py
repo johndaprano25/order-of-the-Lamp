@@ -219,12 +219,12 @@ def cmd_carry():
     by_member = {}
     for l in lamps()["lamps"]:
         by_member[l["member"]] = l
-        by_member[l["member"].split(",")[0].strip()] = l  # short name, as in the form
+        by_member[l["member"].split(",")[0].strip().lower()] = l  # short name, typed or from a link
     if not num or not os.path.isfile(os.path.join(letter_dir(num), "letter.json")):
         return out(RESULT="bad", REASON="There's no letter with that number.")
     if not load_json(os.path.join(letter_dir(num), "letter.json")).get("started"):
         return out(RESULT="bad", REASON="That letter hasn't been sent out yet.")
-    lamp = by_member.get(who)
+    lamp = by_member.get(who) or by_member.get(who.strip().lower())
     if not lamp or "carried" not in lamp.get("modes", []):
         return out(RESULT="bad", REASON="That member's answers can't be carried in through this form.")
     if "[x]" not in promise.lower():
