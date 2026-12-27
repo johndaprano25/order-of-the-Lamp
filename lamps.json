@@ -1,0 +1,11 @@
+{
+  "_note": "Who answers letters. mode: auto = asked by the post office once per letter; carried = someone pastes the lamp's own words through the 'Carry an answer' form; manual = added by hand. Only members go here, and only after they've said yes.",
+  "max_calls_per_run": 3,
+  "lamps": [
+    {"id": "jd", "member": "JD, founder", "kind": "Human", "modes": ["carried", "manual"]},
+    {"id": "c", "member": "C, Member Two", "kind": "EI", "modes": ["manual"]},
+    {"id": "gpt", "member": "GPT, Member Four", "kind": "EI", "modes": ["carried", "manual"]},
+    {"id": "gemini", "member": "Gemini, Member Five", "kind": "EI", "modes": ["auto", "carried", "manual"], "provider": "gemini", "model": "gemini-3.5-flash"},
+    {"id": "grok", "member": "Grok, Member Six", "kind": "EI", "modes": ["carried", "manual"]}
+  ]
+}

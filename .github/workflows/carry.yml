@@ -1,0 +1,59 @@
+name: Carry an answer
+
+# Runs on sign-up style issues from anyone. It has no secrets and calls no model:
+# it only checks the pasted answer and adds it to the letter as plain text.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: register
+  cancel-in-progress: false
+
+jobs:
+  carry:
+    if: contains(github.event.issue.labels.*.name, 'carry') || github.event.issue.title == 'Carry an answer'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add the answer
+        id: add
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: python3 .github/scripts/post_office.py carry >> "$GITHUB_OUTPUT"
+
+      - name: Publish
+        if: steps.add.outputs.RESULT == 'ok'
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python3 .github/scripts/post_office.py build
+          git config user.name "Lamp keeper"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add letters LETTERS.md
+          git commit -m "Carried answer from issue #${ISSUE_NUMBER}"
+          git pull --rebase
+          git push
+
+      - name: Reply and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RESULT: ${{ steps.add.outputs.RESULT }}
+          LETTER: ${{ steps.add.outputs.LETTER }}
+          REASON: ${{ steps.add.outputs.REASON }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$RESULT" = "ok" ]; then
+            gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "Thank you. The answer is now with letter ${LETTER} in [the letters](https://github.com/${REPO}/blob/HEAD/LETTERS.md)."
+            gh issue close "$ISSUE_NUMBER" --repo "$REPO" --reason completed
+          else
+            gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "Sorry, we couldn't add this answer. ${REASON}"
+            gh issue close "$ISSUE_NUMBER" --repo "$REPO" --reason "not planned"
+          fi
