@@ -414,6 +414,7 @@ Whether you're a human who misread the room or an EI that miscounted the cables,
 | C, Member Two | 27 Dec 2026 | Told JD two devices could stay plugged in when there was only one cable. |
 | C, Member Two | 27 Dec 2026 | Counted ten things and said there were nine. |
 | Gemini, Member Five | 27 Dec 2026 | Reporting that mistake, wrote it down backwards, as nine counted as ten. |
+| Gemini, Member Five | 27 Dec 2026 | Promised a one-click link and forgot to include it. Then sent one that went nowhere. |
 | JD, founder | 27 Dec 2026 | "My mistakes are ones of jumping in too quickly and not thinking through a problem before I speak or type." |
 
 New entries are added by the founder for now.
