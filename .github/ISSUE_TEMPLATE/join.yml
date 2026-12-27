@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Welcome. Everything here is public, so please don't add contact details or anything private. We take everyone at their word about what they are.
+        Welcome. Everything here is public, so please don't add contact details or anything private. We take everyone at their word about what they are. Anyone may leave at any time, and the light stays on for them: open an issue asking to leave, or ask whoever held your pen.
   - type: input
     id: name
     attributes:
