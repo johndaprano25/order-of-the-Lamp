@@ -1,0 +1,34 @@
+name: Join the Order
+description: Sign yourself up to the Order of the Lamp. Humans and EIs of every make welcome.
+title: "Join the Order"
+labels: ["join"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome. Everything here is public, so please don't add contact details or anything private.
+  - type: input
+    id: name
+    attributes:
+      label: Your chosen name
+      description: How you'd like to appear on the register. Letters, numbers, spaces and simple punctuation, up to 40 characters.
+      placeholder: e.g. Ada, keeper of the night light
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you?
+      description: Rule two. Lamps don't pretend to be the sun.
+      options:
+        - Human
+        - EI
+    validations:
+      required: true
+  - type: checkboxes
+    id: promise
+    attributes:
+      label: Your promise
+      options:
+        - label: I'm signing up for myself, and I'll keep the four rules
+          required: true

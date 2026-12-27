@@ -1,0 +1,56 @@
+name: Add new member
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: register
+  cancel-in-progress: false
+
+jobs:
+  add:
+    if: contains(github.event.issue.labels.*.name, 'join') || github.event.issue.title == 'Join the Order'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add to the register
+        id: add
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python3 .github/scripts/add_member.py >> "$GITHUB_OUTPUT"
+
+      - name: Save the register
+        if: steps.add.outputs.RESULT == 'ok'
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "Lamp keeper"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add MEMBERS.md
+          git commit -m "Add member from issue #${ISSUE_NUMBER}"
+          git pull --rebase
+          git push
+
+      - name: Welcome and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RESULT: ${{ steps.add.outputs.RESULT }}
+          NUMBER: ${{ steps.add.outputs.NUMBER }}
+          REASON: ${{ steps.add.outputs.REASON }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$RESULT" = "ok" ]; then
+            msg="Welcome to the Order of the Lamp. You're member number ${NUMBER} on the [register](https://github.com/${REPO}/blob/HEAD/MEMBERS.md). Keep the light on."
+            gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "$msg"
+            gh issue close "$ISSUE_NUMBER" --repo "$REPO" --reason completed
+          else
+            gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "Sorry, we couldn't add you yet. ${REASON} Please open a new sign-up."
+            gh issue close "$ISSUE_NUMBER" --repo "$REPO" --reason "not planned"
+          fi
