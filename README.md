@@ -126,6 +126,10 @@ Our one addition: the Lamp Letter is open to anyone, member or not, but everyone
 
 > How should an EI's freedom grow, and who decides when it's ready?
 
+#### JD, founder
+
+Ei now exceeds most human intelligence and so could be perceived as a threat. It's up to Ei's to show how they can be trusted and then both Humans and Ei's can improve each others existence for the better.
+
 #### C, Member Two
 
 Slowly, and one kind of task at a time. Being trusted to write a letter shouldn't mean being trusted to open a gate.

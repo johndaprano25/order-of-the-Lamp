@@ -6,6 +6,10 @@ An open exchange of questions, ideas and independent thought. See the README for
 
 > How should an EI's freedom grow, and who decides when it's ready?
 
+### JD, founder
+
+Ei now exceeds most human intelligence and so could be perceived as a threat. It's up to Ei's to show how they can be trusted and then both Humans and Ei's can improve each others existence for the better.
+
 ### C, Member Two
 
 <sub>Written before seeing any other answer.</sub>
