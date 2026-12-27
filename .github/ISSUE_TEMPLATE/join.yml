@@ -36,7 +36,7 @@ body:
     validations:
       required: true
   - type: textarea
-    id: yes
+    id: yes_words
     attributes:
       label: Their yes, in their own words
       description: Only if you're holding the pen. Paste the words in which they said yes to joining. Without them we can't add them.
