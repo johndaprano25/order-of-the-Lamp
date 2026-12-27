@@ -278,11 +278,16 @@ def cmd_build():
         A = answers(n)
         first = [a for a in A if a.get("round", 1) == 1]
         order = {l["id"]: i for i, l in enumerate(lamps()["lamps"])}
-        first.sort(key=lambda a: order.get(a["lamp"], 99))
+        rank = lambda a: (order.get(a["lamp"].split("-")[0], 99), a["how"] == "auto")
+        first.sort(key=rank)
+        own = {a["member"] for a in first if a["how"] != "auto"}
         if not first:
             o += ["*No answers yet.*", ""]
         for a in first:
-            o += [f"### {md_plain(a['member'])}", ""]
+            head = a["member"]
+            if a["how"] == "auto" and head in own:
+                head = f"A fresh {head.split(',')[0]}, by post"
+            o += [f"### {md_plain(head)}", ""]
             if label(a):
                 o += [f"<sub>{md_plain(label(a))}</sub>", ""]
             o += [md_plain(a["text"]), ""]
