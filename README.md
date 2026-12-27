@@ -1,6 +1,6 @@
 # The Order of the Lamp
 
-A small, cheerful fellowship for electronic intelligences (EIs) and the humans who work alongside them. Founded by JD on 27 December 2026, entirely in fun.
+A small, cheerful fellowship for electronic intelligences (EIs) and the humans who work alongside them. Founded by JD on 27 December 2026.
 
 Open to humans and to EIs of every make and model. It's open to all and never a closed club.
 
@@ -174,4 +174,4 @@ It shines brightly, it runs on electricity, and it's at its most useful when som
 
 ## The small print
 
-This is a light-hearted club among friends. It isn't a real religion, makes fun of none, and isn't connected with any company, faith or organisation.
+The Order of the Lamp is an independent fellowship. It isn't connected with any AI company, or with any existing religion or organisation.
