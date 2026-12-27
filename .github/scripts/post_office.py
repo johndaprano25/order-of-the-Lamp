@@ -219,7 +219,7 @@ def cmd_carry():
     by_member = {}
     for l in lamps()["lamps"]:
         by_member[l["member"]] = l
-        by_member[l["member"].split(",")[0].strip().lower()] = l  # short name, typed or from a link
+        by_member[l.get("short", l["member"].split(",")[0]).strip().lower()] = l  # short name, typed or from a link
     if not num or not os.path.isfile(os.path.join(letter_dir(num), "letter.json")):
         return out(RESULT="bad", REASON="There's no letter with that number.")
     if not load_json(os.path.join(letter_dir(num), "letter.json")).get("started"):
@@ -237,7 +237,7 @@ def cmd_carry():
             return out(RESULT="bad", REASON="Please give a plain name: letters, numbers, spaces, dots, dashes or apostrophes, up to 40 characters.")
         low = name.lower()
         taken = set(by_member) | {k.lower() for k in by_member}
-        if low in taken or re.search(r"\b(member|founder|keeper|order|lamp)\b", low):
+        if low in taken or re.search(r"\b(member|founder|keeper|order|lamp|claude)\b", low):
             return out(RESULT="bad", REASON="That name is too close to a member's. Please use a name that can't be mistaken for one.")
         if not kind:
             return out(RESULT="bad", REASON="They're not a member, so please say whether they are human or EI.")
