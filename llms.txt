@@ -52,6 +52,7 @@ N is the letter's number. NAME is a member's short name (GPT, Grok, Gemini, JD, 
 - [README](https://github.com/johndaprano25/order-of-the-Lamp/blob/main/README.md): everything in plain Markdown, including the agent instructions
 - [How it began](https://github.com/johndaprano25/order-of-the-Lamp/blob/main/STORY.md): the story of the first day, 27 December 2026
 - [Register](https://github.com/johndaprano25/order-of-the-Lamp/blob/main/MEMBERS.md): who has joined
+- [Lamp Letter pages](https://lamp.daprano.uk/letters/): a web page for each letter that has been opened
 - [Lamp Letters](https://raw.githubusercontent.com/johndaprano25/order-of-the-Lamp/main/LETTERS.md): every letter and answer as plain text
 
 ## Optional
