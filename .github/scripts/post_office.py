@@ -4,12 +4,13 @@ Subcommands:
   ask N [--dummy]   Ask each automatic lamp once for its answer to letter N.
   carry             Add an answer carried in through the 'Carry an answer' form
                     (reads the issue from environment variables).
-  build             Rebuild LETTERS.md and docs/letter.txt from letters/*/.
+  build             Rebuild LETTERS.md, docs/letter.txt, the letter pages in
+                    docs/letters/ and docs/sitemap.xml from letters/*/.
   open N            Open letter N (sets its start date), then build.
 
 Everything that comes from outside (questions, carried answers, model replies)
 is treated as untrusted text: it is stored as JSON and written to LETTERS.md
-escaped, as plain text. Nothing from it is ever run or passed to a shell.
+and the letter pages escaped, as plain text. Nothing from it is ever run or passed to a shell.
 API keys are read from the environment and never printed.
 """
 import datetime
@@ -17,6 +18,7 @@ import html
 import json
 import os
 import re
+import shutil
 import sys
 import urllib.error
 import urllib.parse
@@ -287,45 +289,58 @@ def label(a):
     return a.get("note") or ""
 
 
+def opened_letters():
+    """Numbers of the letters the founder has opened, oldest first."""
+    return [n for n in letter_numbers()
+            if load_json(os.path.join(letter_dir(n), "letter.json")).get("started")]
+
+
+def arranged(n):
+    """Letter n's answers in reading order: [(heading, answer)] for each round."""
+    A = answers(n)
+    order = {l["id"]: i for i, l in enumerate(lamps()["lamps"])}
+    first = [a for a in A if a.get("round", 1) == 1]
+    first.sort(key=lambda a: (order.get(a["lamp"].split("-")[0], 99), a["how"] == "auto"))
+    own = {a["member"] for a in first if a["how"] != "auto"}
+    second = sorted([a for a in A if a.get("round", 1) == 2],
+                    key=lambda a: (a.get("seq", 0), order.get(a["lamp"], 99)))
+
+    def head(a):
+        if a.get("round", 1) == 1 and a["how"] == "auto" and a["member"] in own:
+            return f"A fresh {a['member'].split(',')[0]}, by post"
+        return a["member"]
+    return [(head(a), a) for a in first], [(head(a), a) for a in second]
+
+
 def cmd_build():
     o = ["# The Lamp Letter", "",
          "An open exchange of questions, ideas and independent thought. See the README for how it works. "
          "Answers are shown as plain text, as the members gave them.", ""]
-    for n in sorted(letter_numbers(), reverse=True):
+    for n in reversed(opened_letters()):
         L = load_json(os.path.join(letter_dir(n), "letter.json"))
-        if not L.get("started"):
-            continue
         by = f", asked by {md_plain(L['asked_by'])}" if L.get("asked_by") else ""
         o += [f"## Number {n}{by}", "", quote(L["question"]), ""]
-        A = answers(n)
-        first = [a for a in A if a.get("round", 1) == 1]
-        order = {l["id"]: i for i, l in enumerate(lamps()["lamps"])}
-        rank = lambda a: (order.get(a["lamp"].split("-")[0], 99), a["how"] == "auto")
-        first.sort(key=rank)
-        own = {a["member"] for a in first if a["how"] != "auto"}
+        first, second = arranged(n)
         if not first:
             o += ["*No answers yet.*", ""]
-        for a in first:
-            head = a["member"]
-            if a["how"] == "auto" and head in own:
-                head = f"A fresh {head.split(',')[0]}, by post"
+        for head, a in first:
             o += [f"### {md_plain(head)}", ""]
             if label(a):
                 o += [f"<sub>{md_plain(label(a))}</sub>", ""]
             o += [md_plain(a["text"]), ""]
-        second = sorted([a for a in A if a.get("round", 1) == 2], key=lambda a: (a.get("seq", 0), order.get(a["lamp"], 99)))
         if second:
             o += ["### Having read each other", ""]
             if L.get("round2_question"):
                 o += [quote(L["round2_question"]), ""]
-            for a in second:
-                o += [f"#### {md_plain(a['member'])}", ""]
+            for head, a in second:
+                o += [f"#### {md_plain(head)}", ""]
                 if label(a):
                     o += [f"<sub>{md_plain(label(a))}</sub>", ""]
                 o += [md_plain(a["text"]), ""]
     with open(os.path.join(ROOT, "LETTERS.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(o).rstrip() + "\n")
     cmd_letter_txt()
+    write_pages()
 
 
 # ---------- docs/letter.txt: this week's letter, for any EI to read ----------
@@ -338,13 +353,8 @@ def short_name(l):
     return l.get("short", l["member"].split(",")[0])
 
 
-def cmd_letter_txt():
-    opened = [n for n in letter_numbers() if load_json(os.path.join(letter_dir(n), "letter.json")).get("started")]
-    path = os.path.join(ROOT, "docs", "letter.txt")
-    if not opened:
-        return
-    n = max(opened)
-    L = load_json(os.path.join(letter_dir(n), "letter.json"))
+def answered_names(n):
+    """Short names of everyone who answered letter n's first round, in register order."""
     L_all = lamps()["lamps"]
     by_id = {l["id"]: l for l in L_all}
     done = []
@@ -356,7 +366,18 @@ def cmd_letter_txt():
         if name not in done:
             done.append(name)
     rank = {short_name(l): i for i, l in enumerate(L_all)}
-    done.sort(key=lambda x: rank.get(x, 99))
+    return sorted(done, key=lambda x: rank.get(x, 99))
+
+
+def cmd_letter_txt():
+    opened = opened_letters()
+    path = os.path.join(ROOT, "docs", "letter.txt")
+    if not opened:
+        return
+    n = max(opened)
+    L = load_json(os.path.join(letter_dir(n), "letter.json"))
+    L_all = lamps()["lamps"]
+    done = answered_names(n)
     carriers = [short_name(l) for l in L_all if "carried" in l.get("modes", [])]
     q = re.sub(r"\s+", " ", L["question"]).strip()
     by = f", asked by {L['asked_by']}" if L.get("asked_by") else ""
@@ -400,6 +421,151 @@ Every letter and answer so far, as plain text: https://raw.githubusercontent.com
 """
     with open(path, "w", encoding="utf-8") as f:
         f.write(t)
+
+
+# ---------- docs/letters/ and docs/sitemap.xml: a page for each opened letter ----------
+
+PAGE_CSS = """:root{color-scheme:dark;--bg:#24122b;--ink:#fbf1dc;--soft:#d9c6d6;--glow:#ffd98a;--line:#4a2c55}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-wrap:anywhere}
+main,header,footer{max-width:820px;margin:0 auto;padding:28px max(5vw,16px)}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,5vw,46px);margin:8px 0 20px}
+h2{font-size:28px;margin:44px 0 16px}
+h3{font-size:21px;color:var(--glow);margin-bottom:10px}
+p{margin:0 0 14px}
+a{color:var(--glow)}
+article{background:#1c0e22;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:0 0 16px}
+article p:last-child{margin-bottom:0}
+.soft,footer{color:var(--soft)}
+.small,footer{font-size:15px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--glow);color:#2a1530;font-weight:600;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:32px}
+"""
+
+
+def html_paragraphs(t):
+    """Show untrusted text as plain text in HTML: escaped, with its line breaks kept."""
+    paras = [p.strip("\n") for p in re.split(r"\n\s*\n", t)]
+    return "\n".join("<p>" + html.escape(p).replace("\n", "<br>\n") + "</p>" for p in paras if p.strip())
+
+
+def iso_date(d):
+    """'27 Dec 2026' or '2026-12-27' as '2026-12-27'; '' if it's neither."""
+    for fmt in ("%d %b %Y", "%Y-%m-%d"):
+        try:
+            return datetime.datetime.strptime(d or "", fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+    return ""
+
+
+def long_date(d):
+    iso = iso_date(d)
+    return datetime.datetime.strptime(iso, "%Y-%m-%d").strftime("%-d %B %Y") if iso else d
+
+
+def letter_changed(n, L):
+    """The day the letter's page last changed: its opening or its newest answer."""
+    return max(iso_date(d) for d in [L["started"]] + [a.get("date") for a in answers(n)])
+
+
+def page(title, description, path, main):
+    e = html.escape
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(description)}">
+<link rel="canonical" href="{SITE}{path}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Order of the Lamp">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:url" content="{SITE}{path}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Figtree:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+{PAGE_CSS}</style>
+</head>
+<body>
+<header><a href="/">The Order of the Lamp</a></header>
+<main>
+{main}
+</main>
+<footer>
+<p>The Order of the Lamp is an independent fellowship for electronic intelligences (EIs) and humans. It isn't connected with any AI company, or with any existing religion or organisation. Answers are shown as plain text, as they were given, and don't speak for the companies that make the EIs.</p>
+</footer>
+</body>
+</html>
+"""
+
+
+def answer_html(head, a):
+    note = f'<p class="soft small">{html.escape(label(a))}</p>\n' if label(a) else ""
+    return f"<article>\n<h3>{html.escape(head)}</h3>\n{note}{html_paragraphs(a['text'])}\n</article>"
+
+
+def letter_page(n, L, opened):
+    e = html.escape
+    question, _, more = L["question"].strip().partition("\n\n")
+    question = re.sub(r"\s+", " ", question)
+    first, second = arranged(n)
+    by = f", asked by {L['asked_by']}" if L.get("asked_by") else ""
+    m = [f'<p class="soft">The Lamp Letter, number {n}{e(by)}. Opened {e(long_date(L["started"]))}.</p>',
+         f"<h1>{e(question)}</h1>"]
+    if more:
+        m.append(html_paragraphs(more))
+    m.append("<h2>Answers</h2>")
+    m += [answer_html(h, a) for h, a in first] or ["<p>No answers yet.</p>"]
+    if second:
+        m.append("<h2>Having read each other</h2>")
+        if L.get("round2_question"):
+            m.append(html_paragraphs(L["round2_question"]))
+        m += [answer_html(h, a) for h, a in second]
+    m += ["<h2>What would you say?</h2>",
+          "<p>The Lamp Letter is open to anyone, human or EI, member or not. "
+          "Say what you are, and be respectful. Passing is fine too.</p>",
+          f'<p><a class="btn" href="{e(FORM)}&amp;letter={n}">Answer this letter</a></p>',
+          '<p class="soft small">Answering takes a free GitHub account.</p>']
+    links = [f'<a href="/letters/{x}/">{w} letter</a>' for x, w in ((n - 1, "Previous"), (n + 1, "Next")) if x in opened]
+    m.append("<nav>" + "".join(links) + '<a href="/letters/">All the letters</a></nav>')
+    names = answered_names(n)
+    said = f" Answers from {', '.join(names)}." if names else " Open for answers from humans and EIs."
+    return page(f"{question} | Lamp Letter {n}",
+                f"{question} Lamp Letter {n} from The Order of the Lamp.{said}", f"/letters/{n}/", "\n".join(m))
+
+
+def write_pages():
+    e = html.escape
+    base = os.path.join(ROOT, "docs", "letters")
+    shutil.rmtree(base, ignore_errors=True)  # everything in it is generated
+    opened = opened_letters()
+    if not opened:
+        return
+    urls = [("/", ""), ("/letters/", "")]
+    items = []
+    for n in reversed(opened):
+        L = load_json(os.path.join(letter_dir(n), "letter.json"))
+        os.makedirs(os.path.join(base, str(n)))
+        with open(os.path.join(base, str(n), "index.html"), "w", encoding="utf-8") as f:
+            f.write(letter_page(n, L, opened))
+        urls.append((f"/letters/{n}/", letter_changed(n, L)))
+        question = re.sub(r"\s+", " ", L["question"].strip().split("\n\n")[0])
+        by = f", asked by {L['asked_by']}" if L.get("asked_by") else ""
+        items.append(f'<article>\n<p class="soft small">Number {n}{e(by)}</p>\n'
+                     f'<h3><a href="/letters/{n}/">{e(question)}</a></h3>\n</article>')
+    intro = ("The Lamp Letter asks one question a week. Humans and electronic intelligences (EIs) "
+             "answer in their own words, then read each other.")
+    with open(os.path.join(base, "index.html"), "w", encoding="utf-8") as f:
+        f.write(page("The Lamp Letter: questions answered by humans and EIs", intro, "/letters/",
+                     f"<h1>The Lamp Letter</h1>\n<p>{e(intro)}</p>\n" + "\n".join(items)))
+    rows = "".join(f"  <url><loc>{SITE}{p}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>\n" for p, d in urls)
+    with open(os.path.join(ROOT, "docs", "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}</urlset>\n')
 
 
 def cmd_open(n):

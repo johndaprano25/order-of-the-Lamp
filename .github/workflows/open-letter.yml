@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name "Lamp keeper"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add letters LETTERS.md docs/letter.txt
+          git add letters LETTERS.md docs/letter.txt docs/letters docs/sitemap.xml
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git commit -m "Open Lamp Letter ${LETTER//[^0-9]/}"
           git pull --rebase
